@@ -1,89 +1,57 @@
-import streamlit as st
+"""Interactive aggregate evaluation. No patient inputs or classifications."""
+
+from pathlib import Path
 import pandas as pd
-import numpy as np
-import pickle
-import random
-
-st.header('Heart Disease Prediction Using Machine Learning')
-
-data = '''Heart Disease Prediction using Machine Learning Heart disease prevention is critical, and data-driven prediction systems can significantly aid in early diagnosis and treatment. Machine Learning offers accurate prediction capabilities, enhancing healthcare outcomes. In this project, I analyzed a heart disease dataset with appropriate preprocessing. Multiple classification algorithms were implemented in Python using Scikit-learn and Keras to predict the presence of heart disease.
-
-Algorithms Used:
-
-**Logistic Regression**
-
-**Naive Bayes**
-
-**Support Vector Machine (Linear)**
-
-**K-Nearest Neighbors**
-
-**Decision Tree**
-
-**Random Forest**
-
-**XGBoost**
-
-**Artificial Neural Network (1 Hidden Layer, Keras)**
-'''
-
-st.markdown(data)
+import streamlit as st
 
 
-st.image('heart bg.png')
-
-with open('heart_disease_pred.pkl','rb') as f:
-    chatgpt = pickle.load(f)
-
-# Load data
-url = '''https://github.com/ankitmisk/Heart_Disease_Prediction_ML_Model/blob/main/heart.csv?raw=true'''
-df = pd.read_csv(url)
-
-
-st.sidebar.header('Select Features to Predict Heart Disease')
-st.sidebar.image('https://humanbiomedia.org/animations/circulatory-system/cardiac-cycle/heart-beating.gif')
-
-all_values = []
-
-for i in df.iloc[:,:-1]:
-    min_value, max_value = df[i].agg(['min','max'])
-
-    var =st.sidebar.slider(f'Select {i} value', int(min_value), int(max_value), 
-                      random.randint(int(min_value),int(max_value)))
-
-    all_values.append(var)
-
-final_value = [all_values]
-
-ans = chatgpt.predict(final_value)[0]
-
-import time
-random.seed(132)
-progress_bar = st.progress(0)
-placeholder = st.empty()
-placeholder.subheader('Predicting Heart Disease') 
-
-place = st.empty()
-place.image('https://i.makeagif.com/media/1-17-2024/dw-jXM.gif',width = 200)
-
-for i in range(100):
-    time.sleep(0.05)
-    progress_bar.progress(i + 1)
-
-if ans == 0:
-    body = f'No Heart Disease Detected'
-    placeholder.empty()
-    place.empty()
-    st.success(body)
-    progress_bar = st.progress(0)
-else:
-    body = 'Heart Disease Found'
-    placeholder.empty()
-    place.empty()
-    st.warning(body)
-    progress_bar = st.progress(0)
-
-st.markdown('Designed by: **Dhruv Agnihotri**')
+def table(frame, hide_index=False):
+    markup = frame.to_html(
+        escape=True,
+        index=not hide_index,
+        border=0,
+        na_rep="—",
+        float_format=lambda x: f"{x:,.4f}",
+    )
+    st.html(
+        '<div style="overflow:auto;max-height:380px;font-size:.9rem">'
+        + markup
+        + "</div>"
+    )
 
 
-
+OUT = Path(__file__).resolve().parent / "reports"
+st.set_page_config(page_title="Heart dataset | Model validation", layout="wide")
+st.caption("HEART DATASET   /   MODEL VALIDATION")
+st.title("A closer look at classification errors")
+st.write(
+    "Explore archive labels only. The meaning of the target has not been independently verified. This is a classroom exercise. Never use these results for diagnosis or care."
+)
+seed = st.sidebar.selectbox("Partition seed", list(range(20, 30)))
+cutoff = st.sidebar.select_slider(
+    "Score cutoff", options=[n / 10 for n in range(1, 10)], value=0.5
+)
+frame = pd.read_csv(OUT / "thresholds.csv")
+row = frame[(frame.seed == seed) & (frame.cutoff == cutoff)].iloc[0]
+a, b, c = st.columns(3)
+a.metric("Label 1 recall", f"{row.recall_1:.1%}")
+b.metric("Label 0 recall", f"{row.recall_0:.1%}")
+c.metric("Mismatches", f"{row.fp + row.fn:.0f}")
+table(
+    pd.DataFrame(
+        [[int(row.tn), int(row.fp)], [int(row.fn), int(row.tp)]],
+        index=["Observed 0", "Observed 1"],
+        columns=["Predicted 0", "Predicted 1"],
+    )
+)
+st.image(str(OUT / "study.png"), use_container_width=True)
+st.caption(
+    "The figure summarizes all seeds. The sidebar controls the matrix and tables."
+)
+for title, name in [
+    ("Out-of-fold comparison", "repeats"),
+    ("Logistic score bins", "reliability"),
+]:
+    st.subheader(title)
+    data = pd.read_csv(OUT / f"{name}.csv")
+    table(data[data.seed == seed].round(4), hide_index=True)
