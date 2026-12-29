@@ -1,5 +1,7 @@
 # Heart dataset • What does a single accuracy number hide?
 
+[**One-page brief (PDF)**](PROJECT-BRIEF.pdf) · [Compare error counts](reports/thresholds.csv) · [Inspect validation](study.py)
+
 One row in the 303-row file appears twice. After removing the duplicate, logistic regression ranks the two archive labels with mean **ROC AUC 0.9153** over ten partitions. The error mix still changes sharply with the score cutoff.
 
 ![Score-bin agreement on the left and recall for both labels across nine cutoffs on the right](reports/study.png)
