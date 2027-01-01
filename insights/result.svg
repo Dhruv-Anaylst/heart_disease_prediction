@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 435" width="960" height="435" role="img" aria-labelledby="t d">
+<title id="t">How stable is the mismatch count across splits?</title><desc id="d">Cutoff 0.3 52.5 (Range 50 to 55). Cutoff 0.4 45.4 (Range 44 to 49). Cutoff 0.5 45.1 (Range 41 to 52). Cutoff 0.6 49.1 (Range 47 to 53). Cutoff 0.7 55.0 (Range 49 to 60).</desc>
+<rect width="960" height="435" rx="18" fill="#102b3f"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="32" y="38" font-size="16" fill="#89edcc" font-weight="700" text-anchor="start">CLASSROOM LABELS  /  MEAN ERRORS PER 302 ROWS</text>
+<text x="32" y="80" font-size="28" fill="#ffffff" font-weight="700" text-anchor="start">How stable is the mismatch count across splits?</text>
+<path d="M32 101H928" stroke="#345368"/>
+<text x="32" y="137" font-size="19" fill="#f5fafc" font-weight="700" text-anchor="start">Cutoff 0.3</text>
+<text x="32" y="158" font-size="15" fill="#c1d7e7" font-weight="400" text-anchor="start">Range 50 to 55</text>
+<rect x="314" y="131" width="433" height="16" rx="4" fill="#26495e"/>
+<rect x="314.000" y="131" width="413.318" height="16" rx="3" fill="#89edcc"/>
+<path d="M314.000 126v26" stroke="#d5e5f1" stroke-width="2"/>
+<text x="927" y="146" font-size="22" fill="#89edcc" font-weight="700" text-anchor="end">52.5</text>
+<text x="32" y="197" font-size="19" fill="#f5fafc" font-weight="700" text-anchor="start">Cutoff 0.4</text>
+<text x="32" y="218" font-size="15" fill="#c1d7e7" font-weight="400" text-anchor="start">Range 44 to 49</text>
+<rect x="314" y="191" width="433" height="16" rx="4" fill="#26495e"/>
+<rect x="314.000" y="191" width="357.422" height="16" rx="3" fill="#89edcc"/>
+<path d="M314.000 186v26" stroke="#d5e5f1" stroke-width="2"/>
+<text x="927" y="206" font-size="22" fill="#89edcc" font-weight="700" text-anchor="end">45.4</text>
+<text x="32" y="257" font-size="19" fill="#f5fafc" font-weight="700" text-anchor="start">Cutoff 0.5</text>
+<text x="32" y="278" font-size="15" fill="#c1d7e7" font-weight="400" text-anchor="start">Range 41 to 52</text>
+<rect x="314" y="251" width="433" height="16" rx="4" fill="#26495e"/>
+<rect x="314.000" y="251" width="355.060" height="16" rx="3" fill="#89edcc"/>
+<path d="M314.000 246v26" stroke="#d5e5f1" stroke-width="2"/>
+<text x="927" y="266" font-size="22" fill="#89edcc" font-weight="700" text-anchor="end">45.1</text>
+<text x="32" y="317" font-size="19" fill="#f5fafc" font-weight="700" text-anchor="start">Cutoff 0.6</text>
+<text x="32" y="338" font-size="15" fill="#c1d7e7" font-weight="400" text-anchor="start">Range 47 to 53</text>
+<rect x="314" y="311" width="433" height="16" rx="4" fill="#26495e"/>
+<rect x="314.000" y="311" width="386.551" height="16" rx="3" fill="#89edcc"/>
+<path d="M314.000 306v26" stroke="#d5e5f1" stroke-width="2"/>
+<text x="927" y="326" font-size="22" fill="#89edcc" font-weight="700" text-anchor="end">49.1</text>
+<text x="32" y="377" font-size="19" fill="#f5fafc" font-weight="700" text-anchor="start">Cutoff 0.7</text>
+<text x="32" y="398" font-size="15" fill="#c1d7e7" font-weight="400" text-anchor="start">Range 49 to 60</text>
+<rect x="314" y="371" width="433" height="16" rx="4" fill="#26495e"/>
+<rect x="314.000" y="371" width="433.000" height="16" rx="3" fill="#89edcc"/>
+<path d="M314.000 366v26" stroke="#d5e5f1" stroke-width="2"/>
+<text x="927" y="386" font-size="22" fill="#89edcc" font-weight="700" text-anchor="end">55.0</text>
+</g></svg>
